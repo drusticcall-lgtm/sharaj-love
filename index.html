@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>#sharaj – Love Quiz</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: pink;
+    overflow-x: hidden;
+  }
+  .bg-icons {
+    position: fixed;
+    inset: 0;
+    background-image:
+      url('data:image/svg+xml;utf8,❤️'),
+      repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.4) 0 2px, transparent 3px 60px);
+    pointer-events: none;
+  }
+  .container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 { color: black; font-weight: bold; }
+  .photo {
+    width: 260px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease;
+  }
+  .question { font-size: 20px; font-weight: bold; color: black; margin-bottom: 15px; }
+  .options button {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 8px auto;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: #ff5fa2;
+    border: 2px solid black;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .options button:hover { transform: scale(1.05); }
+  .heart {
+    position: absolute;
+    font-size: 26px;
+    animation: floatUp 1.2s ease forwards;
+  }
+  .final {
+    color: white;
+    font-weight: bold;
+    -webkit-text-stroke: 1px black;
+  }
+  .name-anim {
+    font-size: 32px;
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 5px pink; transform: scale(1); }
+    to { text-shadow: 0 0 20px hotpink; transform: scale(1.1); }
+  }
+  @keyframes floatUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-100px); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="bg-icons"></div>
+<div class="container">
+  <h1>#sharaj</h1>
+  <img src="1765367659614 - Copy.jpg" class="photo" id="mainPhoto" />
+  <div id="quiz" class="hidden">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+  </div>
+  <div id="result" class="hidden">
+    <h2 class="final name-anim">Shama Firdous 💖</h2>
+    <h2 class="final">No matter how much you love,<nobr></nobr><br/>I always love you from the bottom of my heart ❤️<br/>Always #sharaj</h2>
+    <p class="final" id="score"></p>
+    <button onclick="startQuiz()">Restart</button>
+  </div>
+</div>
+<script>
+const questions = [
+  { q: "When did our love start?", options: ["Oct 15","Oct 22","Nov 25","Oct 30"], correct: 1 },
+  { q: "How many times did we meet face to face?", options: ["20","30+","40","10"], correct: 1 },
+  { q: "Who is the most beautiful girl in the world?", options: ["Shradha","Aliya Bhat","Shama","Durefisha"], correct: 3 },
+  { q: "When was our first chat date?", options: ["April 28","April 30","April 22","May 2"], correct: 0 },
+  { q: "How much do you love me?", options: ["1.0%","1.5%","0.1%","0.0%"], correct: 3 },
+  { q: "How many times did you remember me in a day?", options: ["0 times","0.1 times","0.2 times","0.0 times"], correct: 3 },
+  { q: "How many times did you feel I'm not perfect for you?", options: ["100","1000","10000","10 lakh"], correct: 3 }
+];
+let index = 0;
+let score = 0;
+const quiz = document.getElementById('quiz');
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const resultEl = document.getElementById('result');
+const scoreEl = document.getElementById('score');
+
+function startQuiz() {
+  index = 0; score = 0;
+  document.getElementById('mainPhoto').style.display = 'none';
+  resultEl.classList.add('hidden');
+  quiz.classList.remove('hidden');
+  showQuestion();
+}
+
+setTimeout(startQuiz, 3000);
+
+function showQuestion() {
+  if (index >= questions.length) return endQuiz();
+  const q = questions[index];
+  questionEl.textContent = q.q;
+  optionsEl.innerHTML = '';
+  q.options.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.onclick = ()=>selectAnswer(i, btn);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(i, btn) {
+  if (i === questions[index].correct) score++;
+  spawnHeart(btn);
+  index++;
+  setTimeout(showQuestion, 600);
+}
+
+function spawnHeart(el) {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '❤️';
+  const rect = el.getBoundingClientRect();
+  heart.style.left = rect.left + rect.width/2 + 'px';
+  heart.style.top = rect.top + 'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),1000);
+}
+
+function endQuiz() {
+  quiz.classList.add('hidden');
+  resultEl.classList.remove('hidden');
+  scoreEl.textContent = `Score: ${score} / ${questions.length}`;
+  document.getElementById('mainPhoto').style.display = 'block';
+}
+</script>
+</body>
+</html>
